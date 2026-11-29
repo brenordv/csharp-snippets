@@ -34,6 +34,7 @@
 .idea_modules/
 .vs/
 .vscode/
+BenchmarkDotNet.Artifacts/
 [Bb]in/
 [Dd]ebug/
 [Dd]ebugPublic/
