@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <!-- BloomFilter.NetCore ships an assembly named BloomFilter, so this project and its assembly are named
+             BloomFilterSnippet while the namespaces stay BloomFilter. BenchmarkDotNet finds the project file by the
+             assembly name, so the two names must match. -->
+        <RootNamespace>BloomFilter</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+      <PackageReference Include="BloomFilter.NetCore" Version="3.0.1" />
+      <PackageReference Include="Bogus" Version="35.6.5" />
+      <PackageReference Include="Dapper" Version="2.1.89" />
+      <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.14" />
+      <PackageReference Include="Roslynator.Analyzers" Version="5.0.1" PrivateAssets="all" />
+      <!-- Microsoft.Data.Sqlite alone resolves SQLitePCLRaw.bundle_e_sqlite3 2.1.13, and no official source states
+           which SQLite version that build ships. 3.0.5 references the SQLite 3.53.4 build, past CVE-2025-6965 (fixed
+           in SQLite 3.50.2). -->
+      <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+      <PackageReference Include="System.IO.Hashing" Version="10.0.14" />
+    </ItemGroup>
+
+</Project>
